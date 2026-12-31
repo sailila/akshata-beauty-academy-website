@@ -9,10 +9,10 @@
     :root{--plum:#65143f;--berry:#a51c63;--pink:#e9a6c2;--blush:#fff3f8;--gold:#c9a45c;--ink:#34232d;--muted:#786873;--white:#fff}
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
-    body{font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:#fffdfd;line-height:1.65;letter-spacing:.005em}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fffdfd;line-height:1.6}
     a{color:inherit;text-decoration:none}
     .container{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 3px 18px #40102712}
+    header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 3px 18px #40102712}
     .nav-wrap{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{display:flex;align-items:center;gap:12px;color:var(--plum);font-weight:700}
     .brand img{width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid #f1d4e1}
@@ -22,7 +22,7 @@
     nav a:hover{color:var(--berry)}
     .menu-btn{display:none;background:var(--plum);color:white;border:0;border-radius:8px;padding:9px 12px;font-size:20px}
     .hero{min-height:570px;display:grid;place-items:center;text-align:center;color:white;background:linear-gradient(90deg,#3a102bd9,#67153fc2),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1800&q=85') center/cover;padding:70px 20px}
-    .hero-inner{max-width:780px;animation:heroIn .7s ease both}@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .hero-inner{max-width:780px}
     .eyebrow{color:#f4d9e5;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700}
     h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,68px);line-height:1.12;margin:18px 0}
     .hero p{font-size:clamp(16px,2vw,20px);max-width:650px;margin:0 auto 28px;color:#fff5f9}
@@ -40,7 +40,7 @@
     .ticks{list-style:none;margin:18px 0}.ticks li{margin:8px 0}.ticks li:before{content:'✦';color:var(--gold);margin-right:10px}
     .soft{background:var(--blush)}
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-    .card{background:white;border:1px solid #f2e5eb;border-radius:15px;overflow:hidden;box-shadow:0 12px 34px #5a183012;transition:transform .22s,box-shadow .22s}.card:hover{transform:translateY(-4px);box-shadow:0 20px 42px #5a18301c}
+    .card{background:white;border:1px solid #f2e5eb;border-radius:15px;overflow:hidden;box-shadow:0 8px 25px #5a18300a}
     .card img{display:block;width:100%;height:210px;object-fit:cover}
     .card-body{padding:20px}.card h3{color:var(--plum);font-family:Georgia,serif;font-size:22px;margin-bottom:7px}
     .card p{color:var(--muted);font-size:14px}.price{font-weight:700;color:var(--berry);margin-top:12px}
@@ -117,8 +117,8 @@
   <section class="hero" id="home">
     <div class="hero-inner">
       <div class="eyebrow">Beauty • Confidence • Creativity</div>
-      <h1 data-content-key="hero_title">Reveal the Beauty in You</h1>
-      <p data-content-key="hero_subtitle">Professional makeup, beauty care and practical beauty training — all in one place.</p>
+      <h1>Reveal the Beauty in You</h1>
+      <p>Professional makeup, beauty care and practical beauty training — all in one place.</p>
       <a class="btn btn-primary" href="#services">Explore Our Services</a>
       <a class="btn btn-outline" href="#academy">Explore Courses</a>
     </div>
@@ -129,8 +129,8 @@
       <img class="about-photo" src="images/achievement-award-1.jpg" alt="Akshata receiving recognition at a beauty industry event">
       <div class="about-copy">
         <div class="eyebrow">Welcome to Akshata</div>
-        <h2 data-content-key="about_title">Beauty is an Art. Let Us Help You Shine.</h2>
-        <p data-content-key="about_text">Akshata Makeup Artist &amp; Beauty Academy brings professional beauty services, practical learning and advanced beauty workshops together. Our academy celebrates learning, practice and growth in the beauty industry.</p>
+        <h2>Beauty is an Art. Let Us Help You Shine.</h2>
+        <p>Akshata Makeup Artist &amp; Beauty Academy brings professional beauty services, practical learning and advanced beauty workshops together. Our academy celebrates learning, practice and growth in the beauty industry.</p>
         <ul class="ticks"><li>Makeup for special occasions</li><li>Beauty and grooming services</li><li>Practical training for aspiring artists</li><li>Seminars and advanced beauty workshops</li></ul>
         <a class="btn btn-primary" href="#contact">Get in Touch</a>
       </div>
@@ -139,7 +139,7 @@
 
   <section class="soft" id="services">
     <div class="container">
-      <div class="section-head"><div class="eyebrow">Look your best</div><h2 data-content-key="services_title">Our Beauty Services</h2><p>Explore our services. Final prices can be confirmed during consultation.</p></div>
+      <div class="section-head"><div class="eyebrow">Look your best</div><h2>Our Beauty Services</h2><p>Explore our services. Final prices can be confirmed during consultation.</p></div>
       <div class="cards">
         <article class="card"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=80" alt="Makeup service"><div class="card-body"><h3>Bridal Makeup</h3><p>Makeup looks for your wedding and special celebrations.</p><div class="price">Price on enquiry</div></div></article>
         <article class="card"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80" alt="Party makeup"><div class="card-body"><h3>Party Makeup</h3><p>Elegant makeup for parties, events and photoshoots.</p><div class="price">Price on enquiry</div></div></article>
@@ -188,8 +188,8 @@
 
   <section id="gallery">
     <div class="container">
-      <div class="section-head"><div class="eyebrow">Our work</div><h2 data-content-key="gallery_title">Beauty Gallery</h2><p>A selection of beauty work, academy events and professional moments.</p></div>
-      <div class="gallery" data-media-section="gallery">
+      <div class="section-head"><div class="eyebrow">Our work</div><h2>Beauty Gallery</h2><p>A selection of beauty work, academy events and professional moments.</p></div>
+      <div class="gallery">
         <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Makeup inspiration">
         <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80" alt="Hair styling inspiration">
         <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=600&q=80" alt="Makeup portrait">
@@ -214,7 +214,7 @@
   <section id="seminars">
     <div class="container">
       <div class="section-head"><div class="eyebrow">Learn • Practise • Upgrade • Grow</div><h2>Seminars &amp; Workshops</h2><p>Highlights from Akshata Makeover Academy's professional learning events.</p></div>
-      <div class="feature-gallery" data-media-section="seminars">
+      <div class="feature-gallery">
         <article class="feature-card">
           <img src="images/chemical-peel-seminar.jpg" alt="Akshata Makeover Academy one-day chemical peel seminar poster">
           <div class="card-body">
@@ -235,7 +235,7 @@
   <section class="soft" id="achievements">
     <div class="container">
       <div class="section-head"><div class="eyebrow">Proud moments</div><h2>Achievements &amp; Awards</h2><p>Memories from award presentations and professional events.</p></div>
-      <div class="achievement-gallery" data-media-section="achievements">
+      <div class="achievement-gallery">
         <img src="images/achievement-award-1.jpg" alt="Award presentation photograph one">
         <img src="images/achievement-award-2.jpg" alt="Award presentation photograph two">
         <img src="images/achievement-award-3.jpg" alt="Award presentation photograph three">
@@ -257,7 +257,7 @@
 
   <section class="soft" id="academy">
     <div class="container">
-      <div class="section-head"><div class="eyebrow">Learn. Practise. Grow.</div><h2 data-content-key="academy_title">Beauty Training Academy</h2><p>Training course examples are shown below. Confirm the actual syllabus, duration and fees before publishing.</p></div>
+      <div class="section-head"><div class="eyebrow">Learn. Practise. Grow.</div><h2>Beauty Training Academy</h2><p>Training course examples are shown below. Confirm the actual syllabus, duration and fees before publishing.</p></div>
       <div class="cards">
         <article class="card course-card"><h3>Basic Beauty Course</h3><span class="duration">Sample duration: 1 month</span><p>Build a foundation in beauty care and salon skills.</p><ul><li>Beauty basics and hygiene</li><li>Introduction to skincare</li><li>Practical sessions</li></ul><div class="price">Fees: Contact for details</div><a class="btn btn-primary" href="#contact">Enquire Now</a></article>
         <article class="card course-card"><h3>Professional Makeup</h3><span class="duration">Sample duration: 2 months</span><p>Learn makeup techniques for different occasions.</p><ul><li>Makeup tools and products</li><li>Base and eye makeup</li><li>Practical makeup looks</li></ul><div class="price">Fees: Contact for details</div><a class="btn btn-primary" href="#contact">Enquire Now</a></article>
@@ -275,9 +275,9 @@
       <h3>Akshata International Makeup Artist</h3>
       <p><strong>Services:</strong> Makeup Service</p>
       <p><strong>Training:</strong> Makeup Training Centre</p>
-      <p><strong>Address:</strong> <span data-content-key="contact_address">Bhekrai Nagar, Hadapsar, Pune – 411028</span></p>
+      <p><strong>Address:</strong> Bhekrai Nagar, Hadapsar, Pune – 411028</p>
       <p><strong>Phone / WhatsApp:</strong>
-        <a data-content-key="contact_phone" href="tel:+917517510935">+91 75175 10935</a>
+        <a href="tel:+917517510935">+91 75175 10935</a>
       </p>
       <p><strong>Instagram:</strong>
         <a href="https://www.instagram.com/akshata_vinu_bora1994/?hl=en"
@@ -310,5 +310,5 @@
   }));
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/site-content.js"></script></body>
+</body>
 </html>
