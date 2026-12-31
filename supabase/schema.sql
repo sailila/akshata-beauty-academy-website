@@ -1,0 +1,19 @@
+-- Akshata Beauty Academy CMS. Run in Supabase SQL Editor.
+create extension if not exists pgcrypto;
+create table if not exists public.admin_users(user_id uuid primary key references auth.users(id) on delete cascade,created_at timestamptz default now());
+create table if not exists public.site_content(content_key text primary key,content_value text not null default '',updated_at timestamptz default now());
+create table if not exists public.site_media(id uuid primary key default gen_random_uuid(),title text not null,description text not null default '',section text not null check(section in('gallery','achievements','seminars','gallery-videos','achievement-videos')),file_path text not null unique,media_type text not null check(media_type in('image','video')),is_published boolean not null default true,created_at timestamptz default now());
+alter table public.admin_users enable row level security;alter table public.site_content enable row level security;alter table public.site_media enable row level security;
+create policy "Admin can read own record" on public.admin_users for select to authenticated using(user_id=auth.uid());
+create policy "Public reads content" on public.site_content for select to anon,authenticated using(true);
+create policy "Admin manages content" on public.site_content for all to authenticated using(exists(select 1 from public.admin_users where user_id=auth.uid())) with check(exists(select 1 from public.admin_users where user_id=auth.uid()));
+create policy "Public reads published media" on public.site_media for select to anon,authenticated using(is_published=true);
+create policy "Admin manages media" on public.site_media for all to authenticated using(exists(select 1 from public.admin_users where user_id=auth.uid())) with check(exists(select 1 from public.admin_users where user_id=auth.uid()));
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('site-media','site-media',true,104857600,array['image/jpeg','image/png','image/webp','video/mp4','video/webm']) on conflict(id) do update set public=true,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
+create policy "Public view site media" on storage.objects for select to anon,authenticated using(bucket_id='site-media');
+create policy "Admin upload site media" on storage.objects for insert to authenticated with check(bucket_id='site-media' and exists(select 1 from public.admin_users where user_id=auth.uid()));
+create policy "Admin update site media" on storage.objects for update to authenticated using(bucket_id='site-media' and exists(select 1 from public.admin_users where user_id=auth.uid())) with check(bucket_id='site-media' and exists(select 1 from public.admin_users where user_id=auth.uid()));
+create policy "Admin delete site media" on storage.objects for delete to authenticated using(bucket_id='site-media' and exists(select 1 from public.admin_users where user_id=auth.uid()));
+insert into public.site_content(content_key,content_value) values('hero_title','Reveal the Beauty in You'),('hero_subtitle','Professional makeup, beauty care and practical beauty training — all in one place.'),('about_title','Beauty is an Art. Let Us Help You Shine.'),('about_text','Akshata Makeup Artist & Beauty Academy brings professional beauty services, practical learning and advanced beauty workshops together.'),('services_title','Our Beauty Services'),('gallery_title','Beauty Gallery'),('academy_title','Beauty Training Academy'),('contact_address','Bhekrai Nagar, Hadapsar, Pune – 411028'),('contact_phone','+91 75175 10935'),('contact_instagram','https://www.instagram.com/akshata_vinu_bora1994/'),('contact_threads','https://www.threads.com/@akshata_makeupartist') on conflict(content_key) do nothing;
+-- Create an auth user in Supabase Dashboard > Authentication > Users, then run:
+-- insert into public.admin_users(user_id) values('PASTE_AUTH_USER_UUID_HERE');
