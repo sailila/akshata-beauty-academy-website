@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Akshata Makeup Artist & Beauty Academy - makeup, beauty services and professional beauty training.">
+  <title>Akshata Makeup Artist &amp; Beauty Academy</title>
+  <style>
+    :root{--plum:#65143f;--berry:#a51c63;--pink:#e9a6c2;--blush:#fff3f8;--gold:#c9a45c;--ink:#34232d;--muted:#786873;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fffdfd;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 3px 18px #40102712}
+    .nav-wrap{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--plum);font-weight:700}
+    .brand img{width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid #f1d4e1}
+    .brand span{font-size:clamp(15px,2vw,20px);line-height:1.2}
+    nav{display:flex;align-items:center;gap:22px}
+    nav a{font-size:14px;font-weight:700;color:#5d4050}
+    nav a:hover{color:var(--berry)}
+    .menu-btn{display:none;background:var(--plum);color:white;border:0;border-radius:8px;padding:9px 12px;font-size:20px}
+    .hero{min-height:570px;display:grid;place-items:center;text-align:center;color:white;background:linear-gradient(90deg,#3a102bd9,#67153fc2),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1800&q=85') center/cover;padding:70px 20px}
+    .hero-inner{max-width:780px}
+    .eyebrow{color:#f4d9e5;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700}
+    h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,68px);line-height:1.12;margin:18px 0}
+    .hero p{font-size:clamp(16px,2vw,20px);max-width:650px;margin:0 auto 28px;color:#fff5f9}
+    .btn{display:inline-block;border:1px solid transparent;border-radius:30px;padding:12px 23px;font-weight:700;margin:5px;transition:.2s}
+    .btn-primary{background:var(--pink);color:#4c1731}.btn-primary:hover{background:#f4c4d8;transform:translateY(-2px)}
+    .btn-outline{border-color:#fff;color:#fff}.btn-outline:hover{background:#fff;color:var(--plum)}
+    section{padding:76px 0;scroll-margin-top:82px}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+    .section-head .eyebrow{color:var(--berry)}
+    h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,43px);color:var(--plum);line-height:1.2;margin:8px 0 12px}
+    .section-head p,.muted{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+    .about-photo{width:100%;height:390px;object-fit:cover;border-radius:18px;box-shadow:16px 16px 0 var(--blush)}
+    .about-copy h2{margin-bottom:16px}.about-copy p{color:var(--muted);margin:0 0 14px}
+    .ticks{list-style:none;margin:18px 0}.ticks li{margin:8px 0}.ticks li:before{content:'✦';color:var(--gold);margin-right:10px}
+    .soft{background:var(--blush)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:white;border:1px solid #f2e5eb;border-radius:15px;overflow:hidden;box-shadow:0 8px 25px #5a18300a}
+    .card img{display:block;width:100%;height:210px;object-fit:cover}
+    .card-body{padding:20px}.card h3{color:var(--plum);font-family:Georgia,serif;font-size:22px;margin-bottom:7px}
+    .card p{color:var(--muted);font-size:14px}.price{font-weight:700;color:var(--berry);margin-top:12px}
+    .course-card{padding:25px}.course-card .duration{display:inline-block;background:var(--blush);color:var(--berry);padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700;margin:5px 0 12px}
+    .course-card ul{padding-left:18px;color:var(--muted);font-size:14px;margin:12px 0}
+    .course-card .btn{margin:12px 0 0}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .gallery img{width:100%;height:230px;object-fit:cover;border-radius:12px;transition:transform .25s}
+    .gallery img:hover{transform:scale(1.025)}
+    
+    .video-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:26px}
+    .video-card{background:#fff;border:1px solid #f0dce5;border-radius:16px;overflow:hidden;box-shadow:0 8px 25px #5a18300a}
+    .video-card video{display:block;width:100%;max-height:520px;background:#24101b}
+    .video-card .card-body{padding:18px 20px}
+    .video-card h3{color:var(--plum);margin-bottom:7px}
+    .video-card p{color:var(--muted);font-size:14px}
+
+    .feature-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:start}
+    .feature-card{background:#fff;border:1px solid #f0dce5;border-radius:16px;overflow:hidden;box-shadow:0 8px 25px #5a18300a}
+    .feature-card img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#fff7fa}
+    .feature-card .card-body{padding:18px 20px}
+    .feature-card p{color:var(--muted);font-size:14px}
+    .achievement-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+    .achievement-gallery img{width:100%;height:290px;object-fit:cover;object-position:center;border-radius:13px;border:3px solid #fff;box-shadow:0 5px 18px #5a183018}
+    .seminar-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .seminar-meta span{background:var(--blush);color:var(--plum);border-radius:20px;padding:6px 10px;font-size:12px;font-weight:700}
+    .cta{background:linear-gradient(120deg,var(--plum),#a51c63);color:white;text-align:center;padding:58px 20px}
+    .cta h2{color:white}.cta p{color:#f8e8f0;margin-bottom:15px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}
+    .contact-box{padding:26px;background:var(--blush);border-radius:15px}.contact-box h3{color:var(--plum);margin-bottom:12px}
+    .contact-box p{margin:8px 0;color:var(--muted)}
+    .contact-note{font-size:13px;color:var(--muted);margin-top:12px}
+    footer{background:#351025;color:#f9eaf1;padding:25px 0;text-align:center;font-size:13px}
+    footer strong{color:#fff}
+    @media(max-width:800px){.menu-btn{display:block}nav{display:none;position:absolute;top:82px;left:0;right:0;background:white;padding:16px 4%;box-shadow:0 8px 15px #0001;flex-direction:column;align-items:flex-start;gap:12px}nav.open{display:flex}.about-grid{grid-template-columns:1fr}.about-photo{height:300px}.cards{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.feature-gallery{grid-template-columns:1fr}.achievement-gallery{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.cards,.contact-grid{grid-template-columns:1fr}.achievement-gallery{grid-template-columns:1fr}.achievement-gallery img{height:auto;max-height:420px}.hero{min-height:500px}.gallery img{height:170px}.brand img{width:48px;height:48px}}
+  
+    .contact-details{max-width:760px;margin:0 auto;text-align:center;line-height:1.9}
+    .contact-details h3{margin:8px 0 14px}
+    .contact-details a:not(.btn){color:inherit;text-decoration:underline;text-underline-offset:3px}
+    .contact-details .btn{display:inline-block;margin:12px 6px 0}
+
+
+    .bridal-packages{text-align:center;background:#fff4f8}
+    .bridal-intro{margin:0 auto 28px;max-width:760px;line-height:1.8}
+    .bridal-intro h3{color:#8e3b63;font-size:25px;margin-bottom:8px}
+    .bridal-package-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;max-width:950px;margin:25px auto}
+    .bridal-package{background:#fff;border:1px solid #edc7d8;border-radius:16px;padding:25px 16px;box-shadow:0 6px 20px #8e3b6312}
+    .bridal-package h3{color:#8e3b63;margin-bottom:12px}
+    .bridal-price{font-size:25px;font-weight:700;color:#b13f76}
+    .bridal-inclusions{max-width:520px;margin:25px auto;text-align:left;background:#fff;border-radius:14px;padding:22px 28px}
+    .bridal-inclusions h3{color:#8e3b63;margin-bottom:10px}
+    .bridal-inclusions ul{list-style:none;padding:0;line-height:2}
+    .bridal-inclusions li:before{content:"✔ ";color:#b13f76;font-weight:bold}
+    .bridal-cta{color:#8e3b63;font-size:20px;line-height:1.8;font-weight:600;margin:25px auto 10px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav-wrap">
+    <a class="brand" href="#home" aria-label="Akshata home">
+      <img src="images/akshata-logo.webp" alt="Akshata Professional Makeup Artist logo">
+      <span>Akshata<br><small>Makeup Artist &amp; Beauty Academy</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#seminars">Seminars</a><a href="#achievements">Achievements</a><a href="#academy">Academy</a><a href="#contact">Contact</a>
+            <a href="#bridal-makeup">Bridal Makeup</a>
+</nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">Beauty • Confidence • Creativity</div>
+      <h1>Reveal the Beauty in You</h1>
+      <p>Professional makeup, beauty care and practical beauty training — all in one place.</p>
+      <a class="btn btn-primary" href="#services">Explore Our Services</a>
+      <a class="btn btn-outline" href="#academy">Explore Courses</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about-grid">
+      <img class="about-photo" src="images/achievement-award-1.jpg" alt="Akshata receiving recognition at a beauty industry event">
+      <div class="about-copy">
+        <div class="eyebrow">Welcome to Akshata</div>
+        <h2>Beauty is an Art. Let Us Help You Shine.</h2>
+        <p>Akshata Makeup Artist &amp; Beauty Academy brings professional beauty services, practical learning and advanced beauty workshops together. Our academy celebrates learning, practice and growth in the beauty industry.</p>
+        <ul class="ticks"><li>Makeup for special occasions</li><li>Beauty and grooming services</li><li>Practical training for aspiring artists</li><li>Seminars and advanced beauty workshops</li></ul>
+        <a class="btn btn-primary" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="services">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Look your best</div><h2>Our Beauty Services</h2><p>Explore our services. Final prices can be confirmed during consultation.</p></div>
+      <div class="cards">
+        <article class="card"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=80" alt="Makeup service"><div class="card-body"><h3>Bridal Makeup</h3><p>Makeup looks for your wedding and special celebrations.</p><div class="price">Price on enquiry</div></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80" alt="Party makeup"><div class="card-body"><h3>Party Makeup</h3><p>Elegant makeup for parties, events and photoshoots.</p><div class="price">Price on enquiry</div></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80" alt="Hair styling"><div class="card-body"><h3>Hair Styling</h3><p>Hairstyles and finishing touches for your occasion.</p><div class="price">Price on enquiry</div></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80" alt="Facial and skincare"><div class="card-body"><h3>Facial &amp; Skin Care</h3><p>Beauty and skincare treatments tailored to your needs.</p><div class="price">Price on enquiry</div></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80" alt="Nail care"><div class="card-body"><h3>Manicure &amp; Pedicure</h3><p>Nail grooming and care for a polished finish.</p><div class="price">Price on enquiry</div></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80" alt="Beauty products"><div class="card-body"><h3>Beauty &amp; Grooming</h3><p>Personal grooming services for your everyday look.</p><div class="price">Price on enquiry</div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="bridal-makeup" class="bridal-packages">
+    <h2 class="section-title">Our Beauty Services – Bridal Makeup</h2>
+    <div class="bridal-intro">
+      <h3>Your Dream Bridal Look Starts Here 🌸</h3>
+      <p>Make your big day extra special with Akshata Makeover 🦋</p>
+    </div>
+    <div class="bridal-package-grid">
+      <article class="bridal-package">
+        <h3>💎 Silver Package</h3>
+        <p class="bridal-price">₹7,999/-</p>
+      </article>
+      <article class="bridal-package">
+        <h3>👑 Gold Package</h3>
+        <p class="bridal-price">₹14,999/-</p>
+      </article>
+      <article class="bridal-package">
+        <h3>✨ Luxury Bridal Package</h3>
+        <p class="bridal-price">₹24,999/-</p>
+      </article>
+    </div>
+    <div class="bridal-inclusions">
+      <h3>Package Inclusions</h3>
+      <ul>
+        <li>HD &amp; Airbrush Makeup</li>
+        <li>Bridal Hairstyle</li>
+        <li>Saree Draping</li>
+        <li>Premium Products</li>
+        <li>Long Lasting Finish</li>
+      </ul>
+    </div>
+    <p class="bridal-cta">💖 Make Your Big Day Extra Special With<br><strong>Akshata Makeover 🦋</strong></p>
+    <a class="btn" href="https://wa.me/917517510935?text=Hello%20Akshata%2C%20I%20would%20like%20to%20enquire%20about%20bridal%20makeup%20packages." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>
+  </section>
+
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Our work</div><h2>Beauty Gallery</h2><p>A selection of beauty work, academy events and professional moments.</p></div>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Makeup inspiration">
+        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80" alt="Hair styling inspiration">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=600&q=80" alt="Makeup portrait">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80" alt="Beauty products">
+        <img src="images/achievement-award-2.jpg" alt="Akshata at an award presentation">
+      </div>
+      <div class="video-gallery">
+        <article class="video-card">
+          <video controls preload="metadata" playsinline>
+            <source src="videos/student-face-contouring-demo.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <div class="card-body">
+            <h3>Student Demo – Face Contouring Technique</h3>
+            <p>Watch a student practical demonstration from Akshata Makeup Artist &amp; Beauty Academy.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="seminars">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Learn • Practise • Upgrade • Grow</div><h2>Seminars &amp; Workshops</h2><p>Highlights from Akshata Makeover Academy's professional learning events.</p></div>
+      <div class="feature-gallery">
+        <article class="feature-card">
+          <img src="images/chemical-peel-seminar.jpg" alt="Akshata Makeover Academy one-day chemical peel seminar poster">
+          <div class="card-body">
+            <h3>One-Day Chemical Peel Seminar</h3>
+            <p>Advanced skin treatment techniques. The poster lists topics including pigmentation treatment, peel medi facial, Korean glass peel, body peel, under-eye peel, party peel, lip peel, serum knowledge and after-care guidance.</p>
+            <div class="seminar-meta"><span>Past event: 7 October 2026</span><span>Seminar fee shown: ₹1,499</span><span>Hadapsar, Bhekrai Nagar, Pune</span></div>
+            <p style="margin-top:12px">Trainer shown on poster: Dr. Akshata Bora. The poster also mentions theory, live demonstration, hands-on practice and certificate.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <img src="images/achievement-award-1.jpg" alt="Akshata receiving an award at a professional beauty event">
+          <div class="card-body"><h3>Recognition &amp; Professional Growth</h3><p>A proud moment celebrating achievement, learning and professional recognition in the beauty industry.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="achievements">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Proud moments</div><h2>Achievements &amp; Awards</h2><p>Memories from award presentations and professional events.</p></div>
+      <div class="achievement-gallery">
+        <img src="images/achievement-award-1.jpg" alt="Award presentation photograph one">
+        <img src="images/achievement-award-2.jpg" alt="Award presentation photograph two">
+        <img src="images/achievement-award-3.jpg" alt="Award presentation photograph three">
+      </div>
+    </div>
+  <div class="video-gallery">
+      <article class="video-card">
+        <video controls preload="metadata" playsinline>
+          <source src="videos/dsr-star-ibd-networking-award.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="card-body">
+          <h3>DSR Achievement – Star IBD Award &amp; Networking Award</h3>
+          <p>Achievement and award recognition video.</p>
+        </div>
+      </article>
+</div>
+    </section>
+
+  <section class="soft" id="academy">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Learn. Practise. Grow.</div><h2>Beauty Training Academy</h2><p>Training course examples are shown below. Confirm the actual syllabus, duration and fees before publishing.</p></div>
+      <div class="cards">
+        <article class="card course-card"><h3>Basic Beauty Course</h3><span class="duration">Sample duration: 1 month</span><p>Build a foundation in beauty care and salon skills.</p><ul><li>Beauty basics and hygiene</li><li>Introduction to skincare</li><li>Practical sessions</li></ul><div class="price">Fees: Contact for details</div><a class="btn btn-primary" href="#contact">Enquire Now</a></article>
+        <article class="card course-card"><h3>Professional Makeup</h3><span class="duration">Sample duration: 2 months</span><p>Learn makeup techniques for different occasions.</p><ul><li>Makeup tools and products</li><li>Base and eye makeup</li><li>Practical makeup looks</li></ul><div class="price">Fees: Contact for details</div><a class="btn btn-primary" href="#contact">Enquire Now</a></article>
+        <article class="card course-card"><h3>Advanced Beauty Course</h3><span class="duration">Sample duration: 3 months</span><p>Develop advanced skills through guided practice.</p><ul><li>Advanced beauty techniques</li><li>Client consultation</li><li>Practical assignments</li></ul><div class="price">Fees: Contact for details</div><a class="btn btn-primary" href="#contact">Enquire Now</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta"><div class="container"><h2>Ready for Your Special Look?</h2><p>Contact Akshata for beauty service and academy course enquiries.</p><a class="btn btn-primary" href="#contact">Contact Akshata</a></div></section>
+
+  
+  <section class="contact" id="contact">
+    <h2 class="section-title">Contact Akshata International Makeup Artist</h2>
+    <div class="contact-details">
+      <h3>Akshata International Makeup Artist</h3>
+      <p><strong>Services:</strong> Makeup Service</p>
+      <p><strong>Training:</strong> Makeup Training Centre</p>
+      <p><strong>Address:</strong> Bhekrai Nagar, Hadapsar, Pune – 411028</p>
+      <p><strong>Phone / WhatsApp:</strong>
+        <a href="tel:+917517510935">+91 75175 10935</a>
+      </p>
+      <p><strong>Instagram:</strong>
+        <a href="https://www.instagram.com/akshata_vinu_bora1994/?hl=en"
+           target="_blank" rel="noopener noreferrer">@akshata_vinu_bora1994</a>
+      </p>
+      <p><strong>Threads:</strong>
+        <a href="https://www.threads.com/@akshata_makeupartist?xmt=AQG02ZkKDPuW8pkbde5ulLLvuswHLPYp-v9rTgGlHrIpi-c"
+           target="_blank" rel="noopener noreferrer">@akshata_makeupartist</a>
+      </p>
+      <a class="btn" href="https://wa.me/917517510935"
+         target="_blank" rel="noopener noreferrer">Contact on WhatsApp</a>
+      <a class="btn"
+         href="https://www.google.com/maps/search/?api=1&query=Bhekrai+Nagar%2C+Hadapsar%2C+Pune+411028"
+         target="_blank" rel="noopener noreferrer">Find Our Location</a>
+    </div>
+  </section>
+
+</main>
+<footer><div class="container"><strong>Akshata Makeup Artist &amp; Beauty Academy</strong><br>Beauty • Confidence • Creativity<br>© <span id="year"></span> Akshata. All rights reserved.</div></footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
